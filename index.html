@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Benjamin Douglas</title>
     <link rel="stylesheet" type="text/css" href="css/styles.css">
+    <link rel="stylesheet" type="text/css" href="css/assessment.css?v=4">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <meta name="description" content="Welcome to Benjamin Douglas Realty">
 </head>
@@ -76,6 +77,9 @@
                         </a>
                     </li>
                     <li class="cs-li">
+                        <a href="#bdrg-assessment" class="cs-li-link">Assessment</a>
+                    </li>
+                    <li class="cs-li">
                         <a href="contact.html" class="cs-li-link">
                             Contact
                         </a>
@@ -131,6 +135,7 @@
                 Charming rentals and sales in historic neighborhoods.
             </p>
             <a href="contact.html" class="cs-button-solid">Schedule a Meeting</a>
+            <a class="bdrg-hero-assessment-link" href="#bdrg-assessment">Financial assessment &rarr;</a>
 
         </div>
         
@@ -162,7 +167,119 @@
         <img loading="lazy" decoding="async" src="https://csimg.nyc3.digitaloceanspaces.com/Hero/kitchen.jpg" alt="chef" width="1290" height="1029">
     </picture>
 </section>
-                                
+<!-- ============================================ -->
+<!--         Rental & Mortgage Assessment        -->
+<!-- ============================================ -->
+<section id="bdrg-assessment" aria-labelledby="bdrg-assessment-title">
+    <div class="bdrg-assessment-wrap">
+      <div class="bdrg-section-heading">
+        <span class="bdrg-eyebrow">Financial planning</span>
+        <h2 id="bdrg-assessment-title">Rental &amp; Mortgage Assessment</h2>
+        <p>Get a clearer picture of your proposed housing costs. Complete the form to send your information and estimated monthly budget to Benjamin Douglas Realty Group for review.</p>
+      </div>
+      <div class="bdrg-assessment-layout">
+        <form id="bdrg-assessment-form" class="bdrg-assessment-form">
+          <fieldset class="bdrg-type">
+            <legend>What are you planning?</legend>
+            <div class="bdrg-type-options">
+              <label class="bdrg-type-option"><input type="radio" name="assessment_type" value="rental" checked><span>Renting</span></label>
+              <label class="bdrg-type-option"><input type="radio" name="assessment_type" value="mortgage"><span>Buying / mortgage</span></label>
+            </div>
+          </fieldset>
+          <div class="bdrg-form-group">
+            <h3><span>01</span> Your information</h3>
+            <div class="bdrg-fields-grid">
+              <label class="bdrg-field">Full name <input type="text" name="name" autocomplete="name" maxlength="120" required placeholder="Full name"></label>
+              <label class="bdrg-field">Email address <input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+              <label class="bdrg-field">Phone number <input type="tel" name="phone" autocomplete="tel" maxlength="40" required placeholder="(555) 555-5555"></label>
+              <label class="bdrg-field">Property address (if known) <input type="text" name="property" maxlength="220" placeholder="Street, city, state"></label>
+              <label class="bdrg-field">Employment / income source
+                <select name="employment">
+                  <option value="Not provided">Select an option</option>
+                  <option>W-2 employment</option>
+                  <option>Self-employed</option>
+                  <option>1099 / independent contractor</option>
+                  <option>Retirement / Social Security</option>
+                  <option>Multiple income sources</option>
+                  <option>Other verified income</option>
+                </select>
+              </label>
+              <label class="bdrg-field">Credit score (optional) <input type="number" name="credit" min="300" max="850" step="1" placeholder="Optional"></label>
+            </div>
+          </div>
+          <div class="bdrg-form-group">
+            <h3><span>02</span> Your monthly income</h3>
+            <p class="bdrg-hint">Enter estimates in dollars per month, before and after taxes.</p>
+            <div class="bdrg-fields-grid">
+              <label class="bdrg-field">Gross monthly income ($) <input type="number" name="gross" min="0.01" max="100000000" step="0.01" inputmode="decimal" required placeholder="e.g. 7500"></label>
+              <label class="bdrg-field">Net monthly take-home ($) <input type="number" name="net" min="0.01" max="100000000" step="0.01" inputmode="decimal" required placeholder="e.g. 5500"></label>
+            </div>
+          </div>
+          <div class="bdrg-form-group">
+            <h3><span>03</span> Proposed housing costs</h3>
+            <fieldset id="bdrg-rental-costs" class="bdrg-nested-fieldset">
+              <legend class="bdrg-screenreader-only">Rental costs</legend>
+              <div class="bdrg-fields-grid">
+                <label class="bdrg-field">Monthly rent ($) <input type="number" name="rent" min="0.01" max="100000000" step="0.01" inputmode="decimal" required placeholder="e.g. 2200"></label>
+              </div>
+            </fieldset>
+            <fieldset id="bdrg-mortgage-costs" class="bdrg-nested-fieldset" hidden disabled>
+              <legend class="bdrg-screenreader-only">Mortgage costs</legend>
+              <div class="bdrg-fields-grid">
+                <label class="bdrg-field">Principal &amp; interest ($) <input type="number" name="pi" min="0.01" max="100000000" step="0.01" inputmode="decimal" required placeholder="e.g. 1800"></label>
+                <label class="bdrg-field">Property taxes ($) <input type="number" name="tax" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+                <label class="bdrg-field">Homeowners insurance ($) <input type="number" name="insurance" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+                <label class="bdrg-field">HOA / condo fees ($) <input type="number" name="hoa" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+              </div>
+              <p class="bdrg-hint">Include mortgage insurance in other expenses if applicable. This is a cost estimate, not a loan qualification.</p>
+            </fieldset>
+          </div>
+          <div class="bdrg-form-group">
+            <h3><span>04</span> Other monthly expenses</h3>
+            <div class="bdrg-fields-grid">
+              <label class="bdrg-field">Utilities ($) <input type="number" name="utilities" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+              <label class="bdrg-field">Debt payments ($) <input type="number" name="debt" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+              <label class="bdrg-field">Food, transportation &amp; living ($) <input type="number" name="living" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+              <label class="bdrg-field">Other expenses ($) <input type="number" name="other" min="0" max="100000000" step="0.01" inputmode="decimal" value="0"></label>
+            </div>
+          </div>
+          <div class="bdrg-form-group bdrg-last-group">
+            <h3><span>05</span> Notes &amp; submit</h3>
+            <label class="bdrg-field bdrg-field-full">Additional notes (optional)
+              <textarea name="notes" rows="4" maxlength="3000" placeholder="Anything else you would like the broker to know?"></textarea>
+            </label>
+            <p class="bdrg-privacy-note">Do not include Social Security numbers, bank account numbers, passwords, or uploaded financial documents. Your answers will be sent to the brokerage by email.</p>
+            <label class="bdrg-consent"><input type="checkbox" name="consent" required><span>I agree to send the information above to Benjamin Douglas Realty Group for review. I understand these figures are self-reported estimates.</span></label>
+            <div class="bdrg-captcha-wrap">
+              <div class="g-recaptcha" data-sitekey="6LdVznApAAAAAMyv788c6zf7RG5qaOclPo6xqGgZ" data-callback="bdrgCaptchaReady" data-expired-callback="bdrgCaptchaExpired" data-error-callback="bdrgCaptchaExpired"></div>
+            </div>
+            <input type="hidden" name="recaptcha-response" id="bdrg-recaptcha-response">
+            <input type="hidden" name="destination" value="kevinbbenjamin76@gmail.com">
+            <button class="bdrg-submit" type="submit" disabled>Send assessment to broker <span aria-hidden="true">&rarr;</span></button>
+            <p class="bdrg-submit-status" id="bdrg-submit-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <aside class="bdrg-results" aria-labelledby="bdrg-results-title">
+          <div class="bdrg-results-top"><span class="bdrg-eyebrow">Live estimate</span><h3 id="bdrg-results-title">Your monthly snapshot</h3><p>Updates automatically as you enter your figures.</p></div>
+          <div class="bdrg-stat"><span>Proposed housing</span><strong id="bdrg-out-housing">—</strong></div>
+          <div class="bdrg-stat"><span>All listed expenses</span><strong id="bdrg-out-expenses">—</strong></div>
+          <div class="bdrg-stat bdrg-stat-highlight"><span>Remaining monthly cash</span><strong id="bdrg-out-cash">—</strong></div>
+          <div class="bdrg-stat"><span>Remaining annual cash</span><strong id="bdrg-out-annual">—</strong></div>
+          <div class="bdrg-ratios">
+            <h4>Affordability measures</h4>
+            <div><span>Housing / gross income</span><strong id="bdrg-out-front">—</strong></div>
+            <div><span>Housing + debt / gross income</span><strong id="bdrg-out-back">—</strong></div>
+            <div><span>All expenses / net income</span><strong id="bdrg-out-expense-ratio">—</strong></div>
+            <div id="bdrg-out-multiple-row"><span>Gross income / rent</span><strong id="bdrg-out-multiple">—</strong></div>
+          </div>
+          <div class="bdrg-indicator-row"><span>Budget indicator</span><strong id="bdrg-out-risk" class="bdrg-indicator">Incomplete</strong></div>
+          <p id="bdrg-out-observations" class="bdrg-observations">Enter monthly income and housing costs to see an estimate.</p>
+          <p class="bdrg-disclaimer">This is a preliminary budgeting aid, not a rental approval, credit decision, or mortgage prequalification. No automated eligibility decisions are made.</p>
+          <button type="button" class="bdrg-print-button" id="bdrg-print">Print this page</button>
+        </aside>
+      </div>
+    </div>
+  </section>                                
 
 
 <!-- ============================================ -->
@@ -252,7 +369,7 @@
 
 <!-- ============================================ -->
 <!--                   Services                   -->
-<!-- ============================================ -->
+<!-- ============================================ 
 
 <section id="services-877">
     <div class="cs-container">
@@ -362,6 +479,8 @@
     </div>
 </section>
 
+-->
+
 
 
 <!-- ============================================ -->
@@ -432,6 +551,9 @@
 -->
 
 
+
+
+
 <!-- ============================================ -->
 <!--                  Footer                      -->
 <!-- ============================================ -->
@@ -493,5 +615,7 @@
   </script>
 <script src="js/toggle.js"></script>
 <script src="js/scripts.js"></script>
+<script src="js/assessment.js" defer></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </body>
 </html>
