@@ -3405,3 +3405,11 @@ color: lightgray !important;
   }
 }
 
+
+
+/* Desktop: use the Contact Us button instead of the duplicate menu link. */
+@media only screen and (min-width: 64rem) {
+  #cs-navigation .cs-li:has(> a[href="contact.html"]) {
+    display: none;
+  }
+}
