@@ -3413,3 +3413,110 @@ color: lightgray !important;
     display: none;
   }
 }
+
+/* BDRG site-wide UI: shared action buttons and contact form. */
+:root {
+  --bdrg-ui-ink: #19212b;
+  --bdrg-ui-muted: #5b6673;
+  --bdrg-ui-line: #e1e5ea;
+  --bdrg-ui-shadow: 0 12px 38px rgba(24,35,55,.055);
+  --bdrg-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Cpath fill='black' d='M1 1h6l8 11-8 11H1l8-11z'/%3E%3C/svg%3E");
+}
+@media screen {
+  /* Shared specificity overrides the legacy section and assessment styles. */
+  :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button) {
+    appearance: none; box-sizing: border-box; display: inline-flex;
+    align-items: center; justify-content: center; gap: .55em;
+    min-height: 48px; min-width: 0; max-width: 100%; padding: .8rem 1.4rem;
+    border: 1px solid transparent; border-radius: 8px;
+    background: var(--primary); color: #fff;
+    font: 700 1rem/1.35 Roboto, Arial, sans-serif;
+    text-align: center; text-decoration: none; cursor: pointer;
+    position: relative; isolation: isolate; overflow: hidden; z-index: 1;
+    transition: color .3s, border-color .3s;
+  }
+  :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button)::before {
+    content: ""; position: absolute; inset: 0 auto 0 0;
+    width: 0; height: 100%; background: #000; opacity: 1;
+    border-radius: inherit; z-index: -1; pointer-events: none;
+    transition: width .3s ease;
+  }
+  :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button)::after {
+    content: ""; display: inline-block; flex: 0 0 .58em; width: .58em; height: .88em;
+    background: currentColor;
+    -webkit-mask: var(--bdrg-chevron) center / contain no-repeat;
+    mask: var(--bdrg-chevron) center / contain no-repeat;
+    pointer-events: none;
+  }
+  :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button):is(:hover, :focus-visible):not(:disabled) { color: #fff; border-color: #000; text-decoration: none; }
+  :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button):is(:hover, :focus-visible):not(:disabled)::before { width: 100%; }
+  :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button):focus-visible { outline: 3px solid #8eabff; outline-offset: 3px; }
+  :is(body, #bdrg-assessment) :is(button.cs-submit, button.bdrg-submit):disabled { background: #e1e5ea; color: #5b6673; border-color: #d0d6df; cursor: not-allowed; }
+  :is(body, #bdrg-assessment) :is(button.cs-submit, button.bdrg-submit):disabled::before { width: 0; }
+
+  /* Keep original markup; replace older arrow graphics visually only. */
+  a.cs-button-6 > svg.cs-icon,
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) button.bdrg-submit > span[aria-hidden="true"],
+  #hero-1034 a.cs-button-solid[href*="idx.mlspin.com"] > svg:last-child { display: none; }
+  #hero-1034 a.cs-button-solid[href*="idx.mlspin.com"] > svg:first-child { flex: none; margin-right: 0 !important; }
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) button.bdrg-submit { justify-content: space-between; width: 100%; }
+  #bdrg-assessment button.bdrg-print-button { background: #fff; color: var(--bdrg-ui-ink); border-color: #d0d6df; font-size: .875rem; min-height: 44px; padding: .65rem 1rem; }
+  #bdrg-assessment button.bdrg-print-button:is(:hover, :focus-visible) { color: #fff; border-color: #000; }
+  #contact-1105 button.call-button { margin-top: .8rem; margin-bottom: 0; }
+  #contact-1105 button.cs-submit { width: 100%; justify-content: space-between; }
+
+  /* Maintain the single desktop CTA and mobile Contact menu entry. */
+  #cs-navigation a.cs-nav-button { white-space: nowrap; flex: none; padding-inline: 1.2rem; }
+  @media (max-width: 1023px) { #cs-navigation a.cs-nav-button { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #cs-navigation .cs-container { gap: 1rem; }
+    #cs-navigation .cs-ul { gap: clamp(.75rem, 1.6vw, 1.5rem); }
+    #cs-navigation a.cs-nav-button { margin-left: 0; }
+  }
+
+  /* Contact: assessment-style cards, fields and focus states. No form logic changes. */
+  #contact-1105 { background: linear-gradient(140deg,#f8f9fc,#fff 68%); color: var(--bdrg-ui-ink); padding: clamp(3.5rem,7vw,6.5rem) 1rem; }
+  #contact-1105 .cs-container { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.6rem; max-width: 560px; }
+  #contact-1105 .cs-content { width: 100%; max-width: none; min-width: 0; order: 0; }
+  #contact-1105 .cs-topper { font-size: .78rem; font-weight: 800; letter-spacing: .14em; color: var(--primary); }
+  #contact-1105 .cs-title { font-size: clamp(2rem,3.5vw,3.2rem); letter-spacing: -.03em; line-height: 1.1; margin: .6rem 0 1.5rem; color: var(--bdrg-ui-ink); }
+  #contact-1105 .cs-form, #contact-1105 .cs-ul {
+    box-sizing: border-box; min-width: 0; width: 100%; max-width: none;
+    background: #fff; border: 1px solid var(--bdrg-ui-line); border-radius: 16px;
+    box-shadow: var(--bdrg-ui-shadow); padding: clamp(1.15rem,3vw,2rem); margin: 0;
+  }
+  #contact-1105 .cs-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.05rem; align-items: start; }
+  #contact-1105 .cs-form > :is(.cs-label,.g-recaptcha,.cs-submit) { grid-column: 1 / -1; }
+  #contact-1105 .cs-form > :is(.cs-email,.cs-phone) { grid-column: auto; }
+  #contact-1105 .cs-label { display: flex; gap: .45rem; min-width: 0; font-size: .86rem; font-weight: 700; line-height: 1.4; color: var(--bdrg-ui-ink); }
+  #contact-1105 .cs-input {
+    box-sizing: border-box; width: 100%; min-width: 0; height: auto; min-height: 48px;
+    border: 1px solid #d0d6df; border-radius: 7px; background: #fff; color: var(--bdrg-ui-ink);
+    font: 400 1rem/1.3 Roboto,Arial,sans-serif; padding: .82rem .85rem;
+    transition: border-color .15s,box-shadow .15s;
+  }
+  #contact-1105 .cs-input::placeholder { color: #6b7280; opacity: 1; }
+  #contact-1105 .cs-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(217,4,41,.12); }
+  #contact-1105 .cs-textarea { min-height: 145px; resize: vertical; margin-bottom: 0; }
+  /* CAPTCHA stays interactive, including at narrow widths. */
+  #contact-1105 .g-recaptcha { min-width: 0; max-width: 100%; overflow-x: auto; padding: .2rem 0 .4rem; }
+  #contact-1105 .cs-ul { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  #contact-1105 .cs-ul::before { display: none; }
+  #contact-1105 .cs-li { gap: .9rem; }
+  #contact-1105 .cs-li + .cs-li { border-top: 1px solid var(--bdrg-ui-line); padding-top: 1.5rem; }
+  #contact-1105 .cs-icon-wrapper { width: 46px; height: 46px; border: 0; border-radius: 10px; background: #faf2f3; }
+  #contact-1105 .cs-li:hover .cs-icon-wrapper { transform: none; }
+  #contact-1105 .cs-icon { width: 23px; height: auto; }
+  #contact-1105 .cs-header { font-size: 1.15rem; color: var(--bdrg-ui-ink); }
+  #contact-1105 .cs-link, #contact-1105 .contact-paragraph { font-size: .95rem; line-height: 1.65; color: var(--bdrg-ui-muted); }
+  #contact-1105 .contact-paragraph { margin: 0; }
+  @media (min-width: 891px) {
+    #contact-1105 .cs-container { max-width: 1160px; grid-template-columns: minmax(0,1.55fr) minmax(290px,.86fr); }
+    #contact-1105 .cs-ul { margin-top: calc(clamp(2rem,3.5vw,3.2rem) * 1.1 + 3.1rem); }
+  }
+  @media (max-width: 540px) {
+    #contact-1105 { padding-inline: 12px; }
+    #contact-1105 .cs-form { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button), :is(body, #bdrg-assessment) :is(a.cs-button-solid, a.cs-button-6, button.cs-submit, button.call-button, button.text-button, button.bdrg-submit, button.bdrg-print-button)::before { transition: none; } }
+}

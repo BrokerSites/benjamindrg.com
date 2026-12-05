@@ -1,91 +1,91 @@
 /* Benjamin Douglas Realty Group — scoped assessment styles.
    Existing css/styles.css remains unchanged. */
 .bdrg-hero-assessment-link { display: inline-block; margin: 1rem 0 0 1.25rem; color: #fff; font-weight: 700; text-underline-offset: .25rem; }
-#bdrg-assessment { --bdrg-red:#d90429; --bdrg-ink:#19212b; --bdrg-muted:#5b6673; --bdrg-line:#e1e5ea; color:var(--bdrg-ink); background:linear-gradient(140deg,#f8f9fc,#fff 68%); padding:clamp(3.5rem,7vw,6.5rem) 1rem; font-family:Roboto,Arial,sans-serif; }
-#bdrg-assessment, #bdrg-assessment * { box-sizing:border-box; }
-#bdrg-assessment [hidden] { display:none!important; }
-#bdrg-assessment .bdrg-assessment-wrap { width:100%;max-width:1160px;margin:0 auto; }
-#bdrg-assessment .bdrg-section-heading { max-width:760px;margin-bottom:2rem; }
-#bdrg-assessment .bdrg-eyebrow { color:var(--bdrg-red);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800; }
-#bdrg-assessment .bdrg-section-heading h2 { font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.1;letter-spacing:-.03em;margin:.6rem 0 1rem;color:var(--bdrg-ink); }
-#bdrg-assessment .bdrg-section-heading p { font-size:1.06rem;line-height:1.65;color:var(--bdrg-muted);margin:0; }
-#bdrg-assessment .bdrg-assessment-layout { display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.86fr);gap:1.6rem;align-items:start; }
-#bdrg-assessment .bdrg-assessment-form,#bdrg-assessment .bdrg-results { background:#fff;border:1px solid var(--bdrg-line);border-radius:16px;box-shadow:0 12px 38px rgba(24,35,55,.055); }
-#bdrg-assessment .bdrg-assessment-form { padding:clamp(1.15rem,3vw,2rem); }
-#bdrg-assessment fieldset { border:0;padding:0;margin:0;min-width:0; }
-#bdrg-assessment .bdrg-type {padding-bottom:1.55rem;border-bottom:1px solid var(--bdrg-line);}
-#bdrg-assessment .bdrg-type legend {display:block;font-size:1.05rem;font-weight:800;margin-bottom:.75rem;}
-#bdrg-assessment .bdrg-type-options {display:flex;gap:.65rem;flex-wrap:wrap;}
-#bdrg-assessment .bdrg-type-option {cursor:pointer;position:relative;}
-#bdrg-assessment .bdrg-type-option input {position:absolute;opacity:0;inset:0;}
-#bdrg-assessment .bdrg-type-option span {display:block;padding:.8rem 1.15rem;border:1px solid #d1d7df;border-radius:8px;font-size:.95rem;font-weight:700;transition:.15s ease;background:#fff;}
-#bdrg-assessment .bdrg-type-option input:checked + span {border-color:var(--bdrg-red);background:#fff1f3;color:#aa0020;box-shadow:inset 0 0 0 1px var(--bdrg-red);}
-#bdrg-assessment .bdrg-type-option input:focus-visible + span {outline:3px solid #8eabff;outline-offset:2px;}
-#bdrg-assessment .bdrg-form-group {padding:1.6rem 0;border-bottom:1px solid var(--bdrg-line);}
-#bdrg-assessment .bdrg-last-group {padding-bottom:0;border-bottom:0;}
-#bdrg-assessment .bdrg-form-group h3 {display:flex;align-items:center;gap:.65rem;margin:0 0 1.15rem;font-size:1.14rem;color:var(--bdrg-ink);}
-#bdrg-assessment .bdrg-form-group h3 span {display:grid;place-items:center;width:30px;height:30px;background:#f9e9ec;color:var(--bdrg-red);font-size:.76rem;border-radius:7px;}
-#bdrg-assessment .bdrg-hint {font-size:.85rem;color:var(--bdrg-muted);line-height:1.5;margin:-.45rem 0 1.1rem;}
-#bdrg-assessment .bdrg-nested-fieldset .bdrg-hint {margin:.65rem 0 0;}
-#bdrg-assessment .bdrg-fields-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem;}
-#bdrg-assessment .bdrg-field {display:flex;flex-direction:column;gap:.45rem;font-size:.86rem;font-weight:700;line-height:1.4;}
-#bdrg-assessment .bdrg-field input,#bdrg-assessment .bdrg-field select,#bdrg-assessment .bdrg-field textarea {width:100%;min-width:0;border:1px solid #d0d6df;background:#fff;border-radius:7px;color:var(--bdrg-ink);font:400 1rem/1.3 Roboto,Arial,sans-serif;padding:.82rem .85rem;transition:border-color .15s,box-shadow .15s;}
-#bdrg-assessment .bdrg-field input:focus,#bdrg-assessment .bdrg-field select:focus,#bdrg-assessment .bdrg-field textarea:focus {outline:none;border-color:var(--bdrg-red);box-shadow:0 0 0 3px rgba(217,4,41,.12);}
-#bdrg-assessment .bdrg-field textarea {resize:vertical;min-height:90px;}
-#bdrg-assessment .bdrg-field-full {margin-top:0;}
-#bdrg-assessment .bdrg-privacy-note,#bdrg-assessment .bdrg-disclaimer {color:var(--bdrg-muted);font-size:.81rem;line-height:1.6;}
-#bdrg-assessment .bdrg-consent {display:flex;gap:.7rem;align-items:flex-start;color:#283341;font-size:.88rem;line-height:1.55;margin:1.3rem 0;cursor:pointer;}
-#bdrg-assessment .bdrg-consent input {width:18px;height:18px;flex:none;accent-color:var(--bdrg-red);margin:.1rem 0 0;}
-#bdrg-assessment .bdrg-captcha-wrap {overflow-x:auto;padding:.2rem 0 .7rem;}
-#bdrg-assessment .bdrg-submit {width:100%;border:0;padding:1.05rem 1.5rem;border-radius:8px;background:var(--bdrg-red);color:#fff;font:800 1rem Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;transition:background .2s;}
-#bdrg-assessment .bdrg-submit:hover:not(:disabled) {background:#aa0020;}
-#bdrg-assessment .bdrg-submit:disabled {background:#9ba3ae;cursor:not-allowed;}
-#bdrg-assessment .bdrg-submit-status {min-height:1.2rem;margin:.9rem 0 0;font-size:.86rem;line-height:1.5;}
-#bdrg-assessment .bdrg-submit-status[data-state="error"] {color:#aa0020;}
-#bdrg-assessment .bdrg-submit-status[data-state="success"] {color:#166534;}
-#bdrg-assessment .bdrg-results {position:sticky;top:1.4rem;padding:1.65rem;}
-#bdrg-assessment .bdrg-results-top h3 {font-size:1.6rem;line-height:1.2;margin:.4rem 0 .4rem;color:var(--bdrg-ink);}
-#bdrg-assessment .bdrg-results-top p {color:var(--bdrg-muted);font-size:.88rem;line-height:1.5;margin:0 0 1.45rem;}
-#bdrg-assessment .bdrg-stat {display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1rem 0;border-bottom:1px solid var(--bdrg-line);font-size:.9rem;}
-#bdrg-assessment .bdrg-stat span {color:var(--bdrg-muted);}
-#bdrg-assessment .bdrg-stat strong {font-size:1.15rem;white-space:nowrap;color:var(--bdrg-ink);}
-#bdrg-assessment .bdrg-stat-highlight {border-radius:8px;background:#faf2f3;padding:1rem;margin:.8rem -.6rem 0;border-bottom:0;}
-#bdrg-assessment .bdrg-stat-highlight strong {color:#a8001e;}
-#bdrg-assessment .bdrg-ratios {margin-top:1.5rem;}
-#bdrg-assessment .bdrg-ratios h4 {font-size:.96rem;margin:0 0 .9rem;}
-#bdrg-assessment .bdrg-ratios>div {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:.81rem;line-height:1.5;margin:.65rem 0;}
-#bdrg-assessment .bdrg-ratios>div span {color:var(--bdrg-muted);}
-#bdrg-assessment .bdrg-ratios>div strong {white-space:nowrap;}
-#bdrg-assessment .bdrg-indicator-row {border-top:1px solid var(--bdrg-line);margin-top:1.4rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:.7rem;align-items:center;font-size:.85rem;font-weight:700;}
-#bdrg-assessment .bdrg-indicator {border-radius:50px;background:#eceef1;color:#4c5562;font-size:.79rem;padding:.36rem .65rem;}
-#bdrg-assessment .bdrg-indicator[data-risk="lower"] {background:#e6f4e9;color:#166534;}
-#bdrg-assessment .bdrg-indicator[data-risk="moderate"] {background:#fff1d6;color:#8a4c00;}
-#bdrg-assessment .bdrg-indicator[data-risk="high"] {background:#ffe8e8;color:#a8001e;}
-#bdrg-assessment .bdrg-observations {font-size:.83rem;line-height:1.55;color:#4f5b69;}
-#bdrg-assessment .bdrg-disclaimer {margin:1.4rem 0 0;}
-#bdrg-assessment .bdrg-print-button {background:#fff;border:1px solid var(--bdrg-line);padding:.67rem 1rem;border-radius:7px;margin-top:.95rem;font:700 .82rem Roboto,Arial,sans-serif;cursor:pointer;}
-#bdrg-assessment .bdrg-print-button:hover {border-color:#737c88;}
-#bdrg-assessment .bdrg-screenreader-only {position:absolute;overflow:hidden;clip:rect(0,0,0,0);height:1px;width:1px;white-space:nowrap;}
-@media(max-width:890px){#bdrg-assessment .bdrg-assessment-layout{grid-template-columns:1fr}#bdrg-assessment .bdrg-assessment-form{order:1}#bdrg-assessment .bdrg-results{position:static;order:2}}
-@media(max-width:540px){#bdrg-assessment .bdrg-fields-grid{grid-template-columns:1fr}#bdrg-assessment .bdrg-results{padding:1.2rem}#bdrg-assessment .bdrg-form-group{padding:1.35rem 0}#bdrg-assessment .bdrg-type-option{flex:1}#bdrg-assessment .bdrg-type-option span{text-align:center;padding:.75rem .55rem} .bdrg-hero-assessment-link{margin:1rem 0 0;display:block}}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) { --bdrg-red:#d90429; --bdrg-ink:#19212b; --bdrg-muted:#5b6673; --bdrg-line:#e1e5ea; color:var(--bdrg-ink); background:linear-gradient(140deg,#f8f9fc,#fff 68%); padding:clamp(3.5rem,7vw,6.5rem) 1rem; font-family:Roboto,Arial,sans-serif; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator), :is(#bdrg-assessment, #bdrg-mortgage-calculator) * { box-sizing:border-box; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) [hidden] { display:none!important; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-wrap { width:100%;max-width:1160px;margin:0 auto; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-section-heading { max-width:760px;margin-bottom:2rem; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-eyebrow { color:var(--bdrg-red);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-section-heading h2 { font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.1;letter-spacing:-.03em;margin:.6rem 0 1rem;color:var(--bdrg-ink); }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-section-heading p { font-size:1.06rem;line-height:1.65;color:var(--bdrg-muted);margin:0; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-layout { display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.86fr);gap:1.6rem;align-items:start; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-form,:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results { background:#fff;border:1px solid var(--bdrg-line);border-radius:16px;box-shadow:0 12px 38px rgba(24,35,55,.055); }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-form { padding:clamp(1.15rem,3vw,2rem); }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) fieldset { border:0;padding:0;margin:0;min-width:0; }
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type {padding-bottom:1.55rem;border-bottom:1px solid var(--bdrg-line);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type legend {display:block;font-size:1.05rem;font-weight:800;margin-bottom:.75rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-options {display:flex;gap:.65rem;flex-wrap:wrap;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option {cursor:pointer;position:relative;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option input {position:absolute;opacity:0;inset:0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option span {display:block;padding:.8rem 1.15rem;border:1px solid #d1d7df;border-radius:8px;font-size:.95rem;font-weight:700;transition:.15s ease;background:#fff;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option input:checked + span {border-color:var(--bdrg-red);background:#fff1f3;color:#aa0020;box-shadow:inset 0 0 0 1px var(--bdrg-red);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option input:focus-visible + span {outline:3px solid #8eabff;outline-offset:2px;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-form-group {padding:1.6rem 0;border-bottom:1px solid var(--bdrg-line);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-last-group {padding-bottom:0;border-bottom:0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-form-group h3 {display:flex;align-items:center;gap:.65rem;margin:0 0 1.15rem;font-size:1.14rem;color:var(--bdrg-ink);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-form-group h3 span {display:grid;place-items:center;width:30px;height:30px;background:#f9e9ec;color:var(--bdrg-red);font-size:.76rem;border-radius:7px;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-hint {font-size:.85rem;color:var(--bdrg-muted);line-height:1.5;margin:-.45rem 0 1.1rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-nested-fieldset .bdrg-hint {margin:.65rem 0 0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-fields-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field {display:flex;flex-direction:column;gap:.45rem;font-size:.86rem;font-weight:700;line-height:1.4;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field input,:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field select,:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field textarea {width:100%;min-width:0;border:1px solid #d0d6df;background:#fff;border-radius:7px;color:var(--bdrg-ink);font:400 1rem/1.3 Roboto,Arial,sans-serif;padding:.82rem .85rem;transition:border-color .15s,box-shadow .15s;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field input:focus,:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field select:focus,:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field textarea:focus {outline:none;border-color:var(--bdrg-red);box-shadow:0 0 0 3px rgba(217,4,41,.12);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field textarea {resize:vertical;min-height:90px;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-field-full {margin-top:0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-privacy-note,:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-disclaimer {color:var(--bdrg-muted);font-size:.81rem;line-height:1.6;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-consent {display:flex;gap:.7rem;align-items:flex-start;color:#283341;font-size:.88rem;line-height:1.55;margin:1.3rem 0;cursor:pointer;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-consent input {width:18px;height:18px;flex:none;accent-color:var(--bdrg-red);margin:.1rem 0 0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-captcha-wrap {overflow-x:auto;padding:.2rem 0 .7rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-submit {width:100%;border:0;padding:1.05rem 1.5rem;border-radius:8px;background:var(--bdrg-red);color:#fff;font:800 1rem Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;transition:background .2s;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-submit:hover:not(:disabled) {background:#aa0020;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-submit:disabled {background:#9ba3ae;cursor:not-allowed;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-submit-status {min-height:1.2rem;margin:.9rem 0 0;font-size:.86rem;line-height:1.5;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-submit-status[data-state="error"] {color:#aa0020;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-submit-status[data-state="success"] {color:#166534;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results {position:sticky;top:1.4rem;padding:1.65rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results-top h3 {font-size:1.6rem;line-height:1.2;margin:.4rem 0 .4rem;color:var(--bdrg-ink);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results-top p {color:var(--bdrg-muted);font-size:.88rem;line-height:1.5;margin:0 0 1.45rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat {display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1rem 0;border-bottom:1px solid var(--bdrg-line);font-size:.9rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat span {color:var(--bdrg-muted);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat strong {font-size:1.15rem;white-space:nowrap;color:var(--bdrg-ink);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat-highlight {border-radius:8px;background:#faf2f3;padding:1rem;margin:.8rem -.6rem 0;border-bottom:0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat-highlight strong {color:#a8001e;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-ratios {margin-top:1.5rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-ratios h4 {font-size:.96rem;margin:0 0 .9rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-ratios>div {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:.81rem;line-height:1.5;margin:.65rem 0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-ratios>div span {color:var(--bdrg-muted);}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-ratios>div strong {white-space:nowrap;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-indicator-row {border-top:1px solid var(--bdrg-line);margin-top:1.4rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:.7rem;align-items:center;font-size:.85rem;font-weight:700;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-indicator {border-radius:50px;background:#eceef1;color:#4c5562;font-size:.79rem;padding:.36rem .65rem;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-indicator[data-risk="lower"] {background:#e6f4e9;color:#166534;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-indicator[data-risk="moderate"] {background:#fff1d6;color:#8a4c00;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-indicator[data-risk="high"] {background:#ffe8e8;color:#a8001e;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-observations {font-size:.83rem;line-height:1.55;color:#4f5b69;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-disclaimer {margin:1.4rem 0 0;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-print-button {background:#fff;border:1px solid var(--bdrg-line);padding:.67rem 1rem;border-radius:7px;margin-top:.95rem;font:700 .82rem Roboto,Arial,sans-serif;cursor:pointer;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-print-button:hover {border-color:#737c88;}
+:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-screenreader-only {position:absolute;overflow:hidden;clip:rect(0,0,0,0);height:1px;width:1px;white-space:nowrap;}
+@media(max-width:890px){:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-layout{grid-template-columns:1fr}:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-form{order:1}:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results{position:static;order:2}}
+@media(max-width:540px){:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-fields-grid{grid-template-columns:1fr}:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results{padding:1.2rem}:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-form-group{padding:1.35rem 0}:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option{flex:1}:is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-type-option span{text-align:center;padding:.75rem .55rem} .bdrg-hero-assessment-link{margin:1rem 0 0;display:block}}
 @media print {#cs-navigation,#footer-1154,#bdrg-assessment .bdrg-captcha-wrap,#bdrg-assessment .bdrg-submit,#bdrg-assessment .bdrg-consent,#bdrg-assessment .bdrg-print-button,#bdrg-assessment .bdrg-submit-status{display:none!important}#bdrg-assessment{padding:0;background:#fff}#bdrg-assessment .bdrg-assessment-layout{grid-template-columns:1fr 1fr;gap:.75rem}#bdrg-assessment .bdrg-assessment-form,#bdrg-assessment .bdrg-results{padding:1rem;box-shadow:none;position:static;break-inside:avoid}#bdrg-assessment .bdrg-form-group{padding:.6rem 0}#bdrg-assessment .bdrg-fields-grid{gap:.4rem}}
 
 
 /* Mobile alignment safeguard: keep the snapshot centered within the viewport's
    available content width, even when sibling content has longer text. */
 @media (max-width: 890px) {
-  #bdrg-assessment {
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) {
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
   }
-  #bdrg-assessment .bdrg-assessment-wrap {
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-wrap {
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
     min-width: 0;
   }
-  #bdrg-assessment .bdrg-assessment-layout {
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -94,22 +94,34 @@
     margin-inline: auto;
     justify-items: center;
   }
-  #bdrg-assessment .bdrg-results,
-  #bdrg-assessment .bdrg-assessment-form {
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results,
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-assessment-form {
     box-sizing: border-box;
     width: 100%;
     max-width: 560px;
     min-width: 0;
     margin-inline: auto;
   }
-  #bdrg-assessment .bdrg-stat span,
-  #bdrg-assessment .bdrg-ratios span {
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat span,
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-ratios span {
     min-width: 0;
   }
 }
 @media (max-width: 540px) {
-  #bdrg-assessment { padding-inline: 12px; }
-  #bdrg-assessment .bdrg-results { padding: 1.15rem; }
-  #bdrg-assessment .bdrg-stat strong { font-size: 1rem; }
-  #bdrg-assessment .bdrg-indicator-row { flex-wrap: wrap; }
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) { padding-inline: 12px; }
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-results { padding: 1.15rem; }
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-stat strong { font-size: 1rem; }
+  :is(#bdrg-assessment, #bdrg-mortgage-calculator) .bdrg-indicator-row { flex-wrap: wrap; }
 }
+
+/* Mortgage calculator: shared assessment design, compact standalone layout. */
+#bdrg-mortgage-calculator .bdrg-results { position: static; }
+#bdrg-mortgage-calculator .bdrg-form-group { padding: 0; border: 0; }
+#bdrg-mortgage-calculator .bdrg-loan-amount { grid-column: 1 / -1; }
+#bdrg-mortgage-calculator .bdrg-submit { margin-top: 1.5rem; }
+#bdrg-mortgage-calculator .bdrg-stat-highlight { flex-direction: column; align-items: flex-start; gap: .5rem; margin: 0 0 .4rem; padding: 1.2rem; }
+#bdrg-mortgage-calculator .bdrg-stat-highlight strong { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+#bdrg-mortgage-calculator .bdrg-stat strong { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; white-space: normal; text-align: right; min-width: 0; }
+#bdrg-mortgage-calculator .bdrg-stat-highlight strong { text-align: left; }
+#bdrg-mortgage-calculator .bdrg-submit:focus-visible { outline: 3px solid #8eabff; outline-offset: 3px; }
+@media print { #bdrg-mortgage-calculator .bdrg-submit {display:none;} #bdrg-mortgage-calculator .bdrg-assessment-form, #bdrg-mortgage-calculator .bdrg-results {box-shadow:none;break-inside:avoid;} }

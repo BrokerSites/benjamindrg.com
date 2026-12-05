@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Benjamin Douglas</title>
     <link rel="stylesheet" type="text/css" href="css/styles.css">
-    <link rel="stylesheet" type="text/css" href="css/assessment.css?v=4">
+    <link rel="stylesheet" type="text/css" href="css/assessment.css?v=5">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <meta name="description" content="Welcome to Benjamin Douglas Realty">
 
@@ -498,31 +498,49 @@
 <!--                   Services                   -->
 <!-- ============================================ -->
 
-<section id="services-877">
-    <div class="cs-container">
-        <div class="cs-content">
-            <h2 class="cs-title">Mortgage Calculator</h2>
+<section id="bdrg-mortgage-calculator" aria-labelledby="bdrg-mortgage-calculator-title">
+    <div class="bdrg-assessment-wrap">
+        <div class="bdrg-section-heading">
+            <span class="bdrg-eyebrow">Financial planning</span>
+            <h2 id="bdrg-mortgage-calculator-title">Mortgage Calculator</h2>
+            <p>Estimate your monthly mortgage payment and see the total cost of your loan over time.</p>
         </div>
-        <div class="mortgage">
-            <div class="container">
-                <div class="inputs">
-                    <div class="input-field">
-                        <input id="loan-amount" type="number" min="0" step="0.01" placeholder="Loan Amount">
+        <div class="bdrg-assessment-layout">
+            <form id="bdrg-mortgage-calculator-form" class="bdrg-assessment-form">
+                <div class="bdrg-form-group bdrg-last-group">
+                    <h3><span aria-hidden="true">01</span> Your loan details</h3>
+                    <p class="bdrg-hint">Enter the amount you plan to borrow, your loan term and annual interest rate.</p>
+                    <div class="bdrg-fields-grid">
+                        <label class="bdrg-field bdrg-loan-amount" for="loan-amount">Loan amount ($)
+                            <input id="loan-amount" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" required placeholder="e.g. 400000">
+                        </label>
+                        <label class="bdrg-field" for="loan-term">Loan term (years)
+                            <input id="loan-term" type="number" min="1" max="100" step="1" inputmode="numeric" required placeholder="e.g. 30">
+                        </label>
+                        <label class="bdrg-field" for="interest-rate">Annual interest rate (%)
+                            <input id="interest-rate" type="number" min="0" max="100" step="0.01" inputmode="decimal" required placeholder="e.g. 6.5">
+                        </label>
                     </div>
-                    <div class="input-field">
-                        <input id="loan-term" type="number" min="0" step="1" placeholder="Loan Term (years)">
-                    </div>
-                    <div class="input-field">
-                        <input id="interest-rate" type="number" min="0" step="0.01" placeholder="Interest Rate (annual, %)">
-                    </div>
-                    <button class="btn waves-effect waves-light" onclick="calculateMortgage()">Calculate</button>
+                    <button class="bdrg-submit" type="submit">Calculate mortgage <span aria-hidden="true">&rarr;</span></button>
                 </div>
-                <div class="output">
-                    <h2>Monthly Payment Amount</h2> <!-- Add this line -->
-                    <p id="result"></p>
+            </form>
+            <aside class="bdrg-results" aria-labelledby="bdrg-mortgage-results-title">
+                <div class="bdrg-results-top">
+                    <span class="bdrg-eyebrow">Live estimate</span>
+                    <h3 id="bdrg-mortgage-results-title">Your mortgage estimate</h3>
+                    <p>Updates automatically as you enter your loan details.</p>
                 </div>
-            </div>
-        </div>       
+                <div class="bdrg-stat bdrg-stat-highlight">
+                    <span>Estimated monthly payment</span>
+                    <strong id="bdrg-mortgage-payment" aria-live="polite">&mdash;</strong>
+                </div>
+                <div class="bdrg-stat"><span>Loan principal</span><strong id="bdrg-mortgage-principal">&mdash;</strong></div>
+                <div class="bdrg-stat"><span>Total interest</span><strong id="bdrg-mortgage-interest">&mdash;</strong></div>
+                <div class="bdrg-stat"><span>Total loan payments</span><strong id="bdrg-mortgage-total">&mdash;</strong></div>
+                <p class="bdrg-disclaimer">This estimate assumes a fixed-rate, fully amortizing loan and includes principal and interest only. Property taxes, insurance, mortgage insurance, HOA fees and closing costs are not included. This is not a loan offer or prequalification.</p>
+            </aside>
+        </div>
+    </div>
 </section>
 
 
@@ -621,15 +639,36 @@
 </section>
                                 
 <script>
-    function calculateMortgage() {
-      const loanAmount = parseFloat(document.getElementById("loan-amount").value);
-      const loanTerm = parseFloat(document.getElementById("loan-term").value) * 12; // convert to months
-      const interestRate = parseFloat(document.getElementById("interest-rate").value) / 100 / 12; // convert to monthly rate
-  
-      const monthlyPayment = (loanAmount * interestRate) / (1 - Math.pow(1 + interestRate, -loanTerm));
-      document.getElementById("result").innerText = ` $${monthlyPayment.toFixed(2)}`;
-    }
-  </script>
+    (() => {
+        const form = document.getElementById('bdrg-mortgage-calculator-form');
+        const amount = document.getElementById('loan-amount');
+        const term = document.getElementById('loan-term');
+        const rate = document.getElementById('interest-rate');
+        const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+        const outputs = ['payment', 'principal', 'interest', 'total'].map(key => document.getElementById('bdrg-mortgage-' + key));
+
+        function calculateMortgage() {
+            if (![amount, term, rate].every(field => field.validity.valid && Number.isFinite(field.valueAsNumber))) {
+                outputs.forEach(output => output.textContent = '—');
+                return;
+            }
+            const principal = amount.valueAsNumber;
+            const months = term.valueAsNumber * 12;
+            const monthlyRate = rate.valueAsNumber / 1200;
+            const payment = monthlyRate === 0 ? principal / months :
+                principal * monthlyRate / (-Math.expm1(-months * Math.log1p(monthlyRate)));
+            const total = payment * months;
+            const values = [payment, principal, Math.max(0, total - principal), total];
+            outputs.forEach((output, index) => output.textContent = currency.format(values[index]));
+        }
+        form.addEventListener('input', calculateMortgage);
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            calculateMortgage();
+        });
+        calculateMortgage();
+    })();
+</script>
 <script src="js/toggle.js"></script>
 <script src="js/scripts.js"></script>
 <script src="js/assessment.js" defer></script>
